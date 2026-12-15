@@ -2,7 +2,7 @@
  * ATL BIM Standards — Navigation Enhancements
  *
  * 1. Hover dropdowns on the top navigation tabs
- * 2. External links (non-atlstandards.com) open in a new tab
+ * 2. External links (not this site or another atlstandards site) open in a new tab
  */
 
 document$.subscribe(function () {
@@ -82,7 +82,7 @@ function openExternalLinksInNewTab() {
   document.querySelectorAll('.md-typeset a[href]').forEach(function (link) {
     var href = link.href; // fully resolved absolute URL
     if (!href || !href.includes('://')) return;
-    if (href.includes('atlstandards.com')) return;
+    if (link.hostname === window.location.hostname || link.hostname.includes('atlstandards')) return;
     link.setAttribute('target', '_blank');
     link.setAttribute('rel', 'noopener noreferrer');
   });
