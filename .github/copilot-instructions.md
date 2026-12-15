@@ -5,14 +5,14 @@
 This is a **MkDocs-based documentation site** for BIM (Building Information Modeling) standards at Hartsfield-Jackson Atlanta International Airport. The site is the sole authoritative source for ATL BIM standards — there are no Word document or PDF downloads. Versioning is managed with **Mike**, so consultants can access any historical version of the standards that was current at their project's contract date.
 
 **Repo:** `https://github.com/Ktylos/ATL-BIM-STDS`
-**Live site:** `https://bim.atlstandards.com`
+**Live site:** `https://bim.atlstandards.atl.com`
 
 **Key Architecture:**
 - **Content**: Markdown files in `docs/`
 - **Configuration**: `mkdocs.yml` for site structure and theme
 - **Reusable Content**: Centralized in `main.py` using mkdocs-macros-plugin
 - **Versioning**: Mike (`mike>=2.0.0`) manages versioned output on the `gh-pages` branch
-- **Deployment**: FTP to `bim.atlstandards.com` via GitHub Actions, triggered on version tags only
+- **Deployment**: rsync over SSH to DreamHost (`ds15451.dreamservers.com`) via GitHub Actions; every push to `main` updates Latest, `v*` tags publish frozen versions
 
 ## Branch Strategy
 
@@ -28,7 +28,7 @@ This is a **MkDocs-based documentation site** for BIM (Building Information Mode
 2. Test locally: `mkdocs serve`
 3. Open PR: `develop` → `main`, review, merge
 4. Tag the release on `main`: `git tag v1.1 && git push origin v1.1`
-5. GitHub Actions deploys automatically (Mike + FTP)
+5. GitHub Actions deploys automatically (Mike + rsync over SSH)
 
 **Do not push directly to `main`.** Use PRs from `develop`.
 
@@ -87,8 +87,8 @@ Standards are web-only. Do not add PDF generation, export links, or references t
 **File:** `.github/workflows/deploy.yml`
 
 - **Trigger:** Push of a version tag (`v1.0`, `v1.1`, `v2.0`, etc.) to `main`
-- **Process:** Install deps → Generate changelog → Mike deploy version → FTP deploy `gh-pages` branch
-- **Secrets required:** `FTP_USERNAME`, `FTP_PASSWORD` (configured in repo Settings → Secrets)
+- **Process:** Install deps → Generate changelog → Mike deploy version → rsync `gh-pages` branch to DreamHost over SSH
+- **Secrets required:** `DREAMHOST_SSH_KEY` (private deploy key; configured in repo Settings → Secrets)
 - **Git identity for Mike commits:** `ATL BIM Team <dev@ktylos.com>`
 
 ## MkDocs Configuration
@@ -132,7 +132,8 @@ docs/
 ├── standards/                  # BIM standards (DC-GN-XXX)
 │   ├── dc-gn-001.md
 │   ├── dc-gn-002.md
-│   └── dc-gn-003.md
+│   ├── dc-gn-004.md
+│   └── dc-gn-005.md
 ├── template-docs/              # Template documentation (TP-GN-XXX)
 │   ├── index.md
 │   ├── tp-gn-001.md

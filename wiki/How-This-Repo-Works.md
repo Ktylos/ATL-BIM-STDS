@@ -15,7 +15,7 @@ YOUR MARKDOWN FILES  (docs/*.md)
         ↓  deployed by
     GitHub Actions  (triggers on git tags like v1.0)
         ↓  served from
-    bim.atlstandards.com  (FTP target)
+    bim.atlstandards.atl.com  (DreamHost, rsync over SSH)
 ```
 
 ---
@@ -42,7 +42,7 @@ gh-pages branch (what the world sees):
 
 The Material theme reads `versions.json` and shows the version selector dropdown in the site header.
 
-**GitHub Actions** is the automation layer. The `deploy.yml` workflow triggers **only when a tag starting with `v` is pushed** (e.g. `v1.1`). It installs dependencies, generates the changelog, runs Mike to build and version the site, then FTP-deploys the `gh-pages` branch to `bim.atlstandards.com`. You never run Mike or FTP manually in production.
+**GitHub Actions** is the automation layer. The `deploy.yml` workflow triggers **only when a tag starting with `v` is pushed** (e.g. `v1.1`). It installs dependencies, generates the changelog, runs Mike to build and version the site, then uploads the `gh-pages` branch over SSH to `bim.atlstandards.atl.com`. You never run Mike or the upload manually in production.
 
 ---
 
@@ -79,9 +79,9 @@ That's it. GitHub Actions handles everything after step 6.
 ## How a Consultant Accesses an Old Version
 
 1. Their contract references ATL BIM Standards v1.0 (March 2026)
-2. They visit `bim.atlstandards.com` — the site shows the latest version
+2. They visit `bim.atlstandards.atl.com` — the site shows the latest version
 3. They click the version selector dropdown → select `1.0`
-4. The URL becomes `bim.atlstandards.com/1.0/`
+4. The URL becomes `bim.atlstandards.atl.com/1.0/`
 5. That folder is a **frozen snapshot** — Mike never overwrites it, only adds new versions alongside it
 
 Consultants should bookmark their version URL and note it in project records.
@@ -123,7 +123,6 @@ The GitHub Actions workflow requires two repository secrets, configured at:
 
 | Secret | Purpose |
 | --- | --- |
-| `FTP_USERNAME` | Username for FTP access to `bim.atlstandards.com` |
-| `FTP_PASSWORD` | Password for FTP access |
+| `DREAMHOST_SSH_KEY` | Private SSH key for the `bim_atlstandards` user on `ds15451.dreamservers.com` |
 
 Without these, the Action will fail at the deployment step.

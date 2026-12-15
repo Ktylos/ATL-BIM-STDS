@@ -11,7 +11,8 @@ body:
       options:
         - DC-GN-001 — File Naming and Organization
         - DC-GN-002 — BIM Modeling Best Practices
-        - DC-GN-003 — Revit Project Setup
+        - DC-GN-004 — SOP Revit
+        - DC-GN-005 — SOP Civil 3D
         - TP-GN-001 — BIM Execution Plan Template
         - TP-GN-002 — Information Delivery Plan
         - General / Multiple Standards

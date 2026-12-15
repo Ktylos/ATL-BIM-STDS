@@ -14,13 +14,13 @@ Pushing to `develop` never updates the live site. The live site only updates whe
 
 **Q: The Action succeeded but the site still shows the old version. What happened?**
 
-Almost certainly your browser cache. Try a hard refresh (`Ctrl + Shift + R`) or open the site in a private/incognito window. If that doesn't fix it, the FTP server may have a short propagation delay — wait a few minutes and try again.
+Almost certainly your browser cache. Try a hard refresh (`Ctrl + Shift + R`) or open the site in a private/incognito window. If that doesn't fix it, the upload may still be finishing — wait a few minutes and try again.
 
 ---
 
 **Q: My contract references v1.0 from March 2026. The site is now on v2.0. How do I get to v1.0?**
 
-Use the version selector dropdown in the top-right corner of the site header. Select `1.0` from the list. The URL will change to `bim.atlstandards.com/1.0/` — bookmark this for your project records. All released versions are permanently available and will never be removed or overwritten.
+Use the version selector dropdown in the top-right corner of the site header. Select `1.0` from the list. The URL will change to `bim.atlstandards.atl.com/1.0/` — bookmark this for your project records. All released versions are permanently available and will never be removed or overwritten.
 
 ---
 
@@ -92,7 +92,7 @@ Browser cache. Do a hard refresh (`Ctrl + Shift + R`) or open the site in a priv
 <details>
 <summary>Answer</summary>
 
-Visit `bim.atlstandards.com`, use the version selector dropdown in the top-right corner to select `1.0`. The URL will become `bim.atlstandards.com/1.0/` — bookmark it and note it in project records. That snapshot is permanently frozen and will never change.
+Visit `bim.atlstandards.atl.com`, use the version selector dropdown in the top-right corner to select `1.0`. The URL will become `bim.atlstandards.atl.com/1.0/` — bookmark it and note it in project records. That snapshot is permanently frozen and will never change.
 
 </details>
 
@@ -114,6 +114,6 @@ Version numbers are defined in `main.py`, not in the `.md` files. The `.md` file
 <details>
 <summary>Answer</summary>
 
-No. Pushing to `develop` only makes the changes available for local testing and review. To update the live site, you merge `develop` into `main` via PR, then create a version tag on `main` and push it. That tag push triggers the GitHub Action which runs Mike and FTP automatically. The team deploys on a quarterly release cycle, but technically a deployment can happen whenever a tag is pushed.
+No. Pushing to `develop` only makes the changes available for local testing and review. To update the live site, you merge `develop` into `main` via PR, then create a version tag on `main` and push it. That tag push triggers the GitHub Action which runs Mike and uploads the site automatically. The team deploys on a quarterly release cycle, but technically a deployment can happen whenever a tag is pushed.
 
 </details>

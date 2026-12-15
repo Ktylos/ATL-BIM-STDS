@@ -1,6 +1,6 @@
 # ATL BIM Standards
 
-> **Live site:** [bim.atlstandards.com](https://bim.atlstandards.com)
+> **Live site:** [bim.atlstandards.atl.com](https://bim.atlstandards.atl.com)
 
 This repository contains the source for the Hartsfield-Jackson Atlanta International Airport BIM Standards documentation site. Standards are published as a versioned web reference for all consultants engaged on ATL Planning & Development projects.
 
@@ -14,12 +14,12 @@ Standards are versioned using [Mike](https://github.com/jimporter/mike). The sit
 
 | Version | What it is | URL |
 | --- | --- | --- |
-| **Latest** | Rolling build — updated on every merge to `main`. May include layout, resource, or training updates not yet in an official release. | `bim.atlstandards.com/latest/` |
-| **1.0, 1.1, etc.** | Frozen snapshot — published on a quarterly release tag. Content is permanently fixed at the time of tagging. | `bim.atlstandards.com/1.0/` |
+| **Latest** | Rolling build — updated on every merge to `main`. May include layout, resource, or training updates not yet in an official release. | `bim.atlstandards.atl.com/latest/` |
+| **1.0, 1.1, etc.** | Frozen snapshot — published on a quarterly release tag. Content is permanently fixed at the time of tagging. | `bim.atlstandards.atl.com/1.0/` |
 
 **How to access a specific version:**
 
-1. Visit [bim.atlstandards.com](https://bim.atlstandards.com)
+1. Visit [bim.atlstandards.atl.com](https://bim.atlstandards.atl.com)
 2. Use the **version selector dropdown** in the top navigation bar
 3. Select `Latest` for current content, or a numbered version (e.g. `1.0`) for the snapshot referenced in your contract
 
@@ -98,7 +98,7 @@ Full release steps:
 2. **Test locally** — `python -m mkdocs serve`
 3. **Open a PR** — `develop` → `main`, review and merge
 4. **Tag on `main`** — `git tag v1.1 && git push origin v1.1`
-5. **CI deploys automatically** — Mike creates the numbered snapshot, FTP deploys
+5. **CI deploys automatically** — Mike creates the numbered snapshot and uploads it to DreamHost
 
 ---
 
@@ -124,5 +124,5 @@ Only commits prefixed `[CONTENT]` appear in the public changelog. Use this prefi
 | Versioning | [Mike](https://github.com/jimporter/mike) |
 | Reusable content | [mkdocs-macros-plugin](https://mkdocs-macros-plugin.readthedocs.io/) |
 | Image lightbox | [mkdocs-glightbox](https://github.com/blueswen/mkdocs-glightbox) |
-| Deployment | FTP via GitHub Actions ([SamKirkland/FTP-Deploy-Action](https://github.com/SamKirkland/FTP-Deploy-Action)) |
-| Hosting | `bim.atlstandards.com` |
+| Deployment | rsync over SSH via GitHub Actions |
+| Hosting | DreamHost (`ds15451.dreamservers.com`), served at `bim.atlstandards.atl.com` |

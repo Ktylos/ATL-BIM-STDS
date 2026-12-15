@@ -1,4 +1,4 @@
-name: Deploy to bim.atlstandards.com
+name: Deploy to bim.atlstandards.atl.com
 
 on:
   push:
@@ -41,13 +41,16 @@ jobs:
       - name: Generate changelog
         run: python generate_changelog.py
 
+      - name: Check build (fails on broken links or images)
+        run: python -m mkdocs build --strict
+
       - name: Deploy version with Mike
         run: mike deploy --push ${{ env.VERSION }}
 
       - name: Set default version
         run: mike set-default --push latest
 
-      - name: Checkout gh-pages for FTP deploy
+      - name: Checkout gh-pages for upload
         uses: actions/checkout@v4
         with:
           ref: gh-pages
@@ -64,16 +67,23 @@ jobs:
             cp versioned-site/latest/assets/downloads/ATL_DOA_SharedParameters.txt versioned-site/assets/downloads/
           fi
 
-      - name: Deploy via FTP
-        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
-        with:
-          server: atlstandards.com
-          username: ${{ secrets.FTP_USERNAME }}
-          password: ${{ secrets.FTP_PASSWORD }}
-          local-dir: ./versioned-site/
-          server-dir: ./
-          port: 21
-          protocol: ftp
+      - name: Deploy to DreamHost (rsync over SSH)
+        env:
+          SSH_KEY: ${{ secrets.DREAMHOST_SSH_KEY }}
+          HOST: ds15451.dreamservers.com
+          # Server's own key, pinned so the upload can't be redirected elsewhere
+          HOST_KEY: ds15451.dreamservers.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIFc/7HshpM09bKiBX66TRXsoGhtBbG9t5i4LQLwZce+O
+        run: |
+          mkdir -p ~/.ssh
+          printf '%s\n' "$SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          echo "$HOST_KEY" > ~/.ssh/known_hosts
+          # --delete keeps the server an exact copy of gh-pages; DreamHost's
+          # own files (certificates, .htaccess, .dh*) are left alone
+          rsync -rlz --delete --chmod=D755,F644 \
+            --exclude '.git' --exclude '.well-known' --exclude '.htaccess' --exclude '.dh*' \
+            -e "ssh -i ~/.ssh/deploy_key -o StrictHostKeyChecking=yes" \
+            versioned-site/ bim_atlstandards@$HOST:/home/bim_atlstandards/bim.atlstandards.atl.com/
 
       - name: Attach shared parameter file to release
         uses: softprops/action-gh-release@v2
@@ -82,4 +92,4 @@ jobs:
 
       - name: Deployment complete
         if: success()
-        run: echo "✓ Deployed version ${{ env.VERSION }} to https://bim.atlstandards.com"
+        run: echo "✓ Deployed version ${{ env.VERSION }} to https://bim.atlstandards.atl.com"
